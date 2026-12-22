@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8"><title>Comprendre l'atelier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="in"><a href="index.html"><img src="assets/logo-color-fr.png" alt="X-TELIA, accueil de l'atelier"></a><nav aria-label="Pages"><a href="index.html">Accueil</a><a href="comprendre.html" aria-current=page>Comprendre</a><a href="couts.html">Coûts</a><a href="installer.html">Installer</a><a href="amelioration.html">Comment il s'améliore</a></nav></div></header>
+<main>
+<section class="b haut"><div class="in"><h1>Comme faire construire une maison</h1>
+<p>Tu ne poses pas les briques. Tu dis comment tu veux vivre, et des spécialistes se passent le travail dans le bon ordre. L'atelier fait la même chose avec un logiciel.</p></div></section>
+
+<section class="b"><div class="in"><h2>C'est quoi, un agent ?</h2>
+<p>Claude est une intelligence artificielle à qui tu parles en français. Un <b>agent</b>, c'est Claude avec un métier précis : on lui donne un rôle, des règles, une façon de travailler et un résultat à remettre.</p>
+<p>Pourquoi plusieurs agents plutôt qu'un seul ? Parce que celui qui construit voit mal ses propres erreurs. Dans l'atelier, un agent construit et un autre vérifie, comme sur un vrai chantier.</p></div></section>
+
+<section class="b pale" id="equipe"><div class="in"><h2>L'équipe, un rôle à la fois</h2>
+<div class="role"><div><h3>Le chef de projet</h3><p class="q">« Qu'est-ce que tu veux améliorer ? »</p></div><div><p>C'est le seul à qui tu parles. Il écoute ta demande, la transmet au bon spécialiste, contrôle ce qui revient et te pose seulement les questions qui demandent ta décision. Il travaille dans l'application Claude, sur ton ordinateur.</p><p><b>Ce que tu reçois :</b> des questions claires, des images du résultat, et un mot quand c'est prêt.</p></div></div>
+<div class="role"><div><h3>L'analyste</h3><p class="q">« De quoi as-tu vraiment besoin ? »</p></div><div><p>Il transforme ta phrase en description précise : qui s'en sert, ce qui doit se passer, et ce qui arrive dans les cas particuliers. Que faire si la photo est illisible ? Si la personne se trompe de reçu ? Il n'écrit aucun programme.</p><p><b>Son résultat :</b> une liste de points à respecter, que l'équipe pourra vérifier un par un.</p></div></div>
+<div class="role"><div><h3>Le designer</h3><p class="q">« À quoi ça va ressembler ? »</p></div><div><p>Il dessine les écrans : où va le bouton, quel texte il porte, ce qu'on voit sur un téléphone. Il intervient quand ta demande ajoute ou change un écran. Au début d'un projet, il peut te proposer trois styles au choix.</p><p><b>Son résultat :</b> des images des écrans, avant la construction.</p></div></div>
+<div class="role"><div><h3>L'architecte</h3><p class="q">« Comment le construire solidement ? »</p></div><div><p>Il fait le plan technique : où ranger les photos, comment les protéger, dans quel ordre construire. Il intervient sur les demandes plus grosses ou délicates, pas sur un petit changement.</p><p><b>Son résultat :</b> un plan que le développeur suit.</p></div></div>
+<div class="role"><div><h3>Le développeur</h3><p class="q">« Je le construis. »</p></div><div><p>Il écrit le programme en suivant la description, les images et le plan. Il prépare aussi des tests : de petites vérifications automatiques qui confirment que chaque point fonctionne.</p><p><b>Son résultat :</b> une proposition de changement. Ton outil n'est pas encore modifié.</p></div></div>
+<div class="role"><div><h3>L'assurance qualité</h3><p class="q">« Est-ce que ça marche vraiment ? »</p></div><div><p>Elle essaie de prendre le travail en défaut. Elle vérifie chaque point de la description, regarde les écrans, et essaie des gestes réels, comme cliquer deux fois sur « Envoyer » ou fermer la page trop tôt. Si quelque chose cloche, le travail retourne au développeur.</p><p><b>Son résultat :</b> un verdict, avec la liste de ce qui doit être corrigé.</p></div></div>
+</div></section>
+
+<section class="b" id="github"><div class="in"><h2>GitHub, c'est quoi ?</h2>
+<p>GitHub est un site web où l'on range les fichiers d'un logiciel. Imagine un classeur partagé, en ligne, qui garde <b>chaque version</b> de chaque page : on voit qui a changé quoi et quand, et on peut revenir en arrière.</p>
+<p>L'atelier s'en sert pour trois choses : ranger ton outil, faire circuler le travail entre les agents, et leur prêter un ordinateur pour travailler.</p>
+<div class="t"><table>
+<tr><th>Le mot que tu verras</th><th>Ce que ça veut dire</th></tr>
+<tr><th>Dépôt</th><td>Le classeur de ton outil. Il est privé : seules les personnes que tu invites le voient.</td></tr>
+<tr><th>Issue</th><td>Une fiche de demande. Chaque chose que tu veux a la sienne, avec toute la discussion.</td></tr>
+<tr><th>Étiquette</th><td>Un petit mot de couleur collé sur la fiche. Il indique à quel agent c'est le tour.</td></tr>
+<tr><th>Pull request, ou PR</th><td>Une proposition de changement. Le travail est prêt, mais pas encore dans ton outil.</td></tr>
+<tr><th>Fusionner</th><td>Accepter la proposition et l'intégrer à la version officielle.</td></tr>
+<tr><th>GitHub Actions</th><td>Les ordinateurs que GitHub prête aux agents, à la minute.</td></tr>
+</table></div>
+<p style="margin-top:18px">Tu n'as pas à retenir ces mots. Le chef de projet s'occupe de GitHub et te parle en langage courant.</p></div></section>
+
+<section class="b pale" id="parcours"><div class="in"><h2>Le parcours d'une demande</h2>
+<p>Reprenons la photo du reçu.</p>
+<ol class="e n">
+<li><h3>Tu demandes</h3><p>Tu écris au chef de projet. Il crée la fiche de demande dans GitHub.</p></li>
+<li><h3>L'analyste précise</h3><p>Il écrit la description et ses questions. Le chef de projet te pose celles qui touchent ton métier.</p></li>
+<li><h3>Le designer dessine, l'architecte planifie</h3><p>Seulement si la demande en a besoin. Pour corriger une faute de frappe, on saute ces étapes.</p></li>
+<li><h3>Le développeur construit</h3><p>Il travaille sur une copie. Ton outil continue de fonctionner comme avant.</p></li>
+<li><h3>La qualité vérifie</h3><p>S'il y a un défaut, le développeur corrige et on vérifie de nouveau.</p></li>
+<li><h3>Le chef de projet te montre, puis intègre</h3><p>Tu vois le résultat en images. Le changement rejoint la version officielle quand les vérifications sont réussies.</p></li>
+</ol>
+<p>Chaque passage d'un agent dure en général de quelques minutes à une demi-heure. Tu peux faire autre chose pendant ce temps.</p></div></section>
+
+<section class="b"><div class="in"><h2>Les questions qu'on se pose</h2>
+<details><summary>Est-ce que mon ordinateur doit rester allumé ?</summary><p>L'agent qui travaille continue même si ton ordinateur est fermé, parce qu'il est chez GitHub. Mais c'est le chef de projet, sur ton ordinateur, qui lance l'étape suivante. Si tu fermes tout, le travail reprend quand tu rouvres Claude.</p></details>
+<details><summary>Est-ce qu'un agent peut briser mon outil ?</summary><p>Les agents travaillent sur une copie et n'ont pas le droit de modifier la version officielle : des blocages automatiques les en empêchent. Seul ton chef de projet intègre un changement, après les vérifications. Et GitHub garde les versions précédentes.</p><p>Aucune vérification n'est parfaite. Un défaut peut passer : dis-le au chef de projet, il le fait corriger.</p></details>
+<details><summary>Qui voit mon projet ?</summary><p>Les personnes que tu invites dans ton dépôt. Le contenu est aussi traité par GitHub et par Claude, les services qui font le travail. La personne qui entretient l'atelier connaît le nom de ton dépôt, parce qu'elle lui donne accès à l'atelier, mais elle ne voit pas son contenu.</p></details>
+<details><summary>Et si je ne sais pas répondre à une question ?</summary><p>Dis-le. Le chef de projet te donne une recommandation et t'explique ce que chaque choix change pour toi.</p></details>
+</div></section>
+<section class="b pale"><div class="in"><a class="bt f" href="couts.html">Suite : ce que ça coûte</a></div></section>
+</main>
+<footer class="b"><div class="in"><img src="assets/logo-white-fr.png" alt="X-TELIA">L'atelier de développement, conçu par Éric Bourbeau.</div></footer>
+</body></html>

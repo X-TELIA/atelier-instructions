@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8"><title>Installer l'atelier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="in"><a href="index.html"><img src="assets/logo-color-fr.png" alt="X-TELIA, accueil de l'atelier"></a><nav aria-label="Pages"><a href="index.html">Accueil</a><a href="comprendre.html">Comprendre</a><a href="couts.html">Coûts</a><a href="installer.html" aria-current=page>Installer</a><a href="amelioration.html">Comment il s'améliore</a></nav></div></header>
+<main>
+<section class="b haut"><div class="in"><h1>Tu copies un message, Claude fait le reste</h1><p>Aucune commande à connaître. Claude installe ce qui manque et te dit où cliquer, un geste à la fois.</p></div></section>
+<section class="b"><div class="in"><h2>Avant de commencer</h2><div class="duo">
+<div><h3>L'application Claude</h3><p>Installée sur ton Mac ou ton PC, avec un abonnement payant. <a href="https://claude.com/download">Télécharger Claude</a>. Lequel choisir : voir <a href="couts.html">les coûts</a>.</p></div>
+<div><h3>Un compte GitHub</h3><p>Gratuit. Crée-le sur <a href="https://github.com/signup">github.com</a> avec ton courriel, et note ton nom de compte. <a href="comprendre.html#github">GitHub, c'est quoi ?</a></p></div>
+<div><h3>Le dossier de ton projet</h3><p>Un outil déjà commencé, ou un dossier vide que tu crées sur ton ordinateur si tu pars d'une idée.</p></div>
+</div></div></section>
+<section class="b pale"><div class="in"><h2>Les quatre étapes</h2>
+<ol class="e">
+<li><h3>1. Accepte ton invitation</h3><p>L'atelier est sur invitation. Envoie ton nom de compte GitHub à la personne qui t'a donné ce lien. Tu recevras un courriel de GitHub : ouvre-le et accepte l'invitation. Ensuite, ouvre <a href="https://github.com/X-TELIA/atelier-partage">github.com/X-TELIA/atelier-partage</a>.</p><div class="ok"><b>Ça marche si</b> tu vois une liste de fichiers. Si la page affiche « 404 », vérifie que tu es connecté au compte invité.</div></li>
+<li><h3>2. Ouvre Claude sur ton projet</h3><p>Dans l'application Claude, clique sur l'onglet <b>Code</b>, puis choisis le dossier de ton projet, sous la zone de texte.</p><div class="ok"><b>Ça marche si</b> le nom du dossier apparaît sous la zone de texte.</div></li>
+<li><h3>3. Envoie le message de démarrage</h3><p>Copie-le, remplace ce qui est entre crochets, puis envoie-le.</p>
+<div class="msg"><pre id="m">Bonjour. Je ne suis pas développeur. Explique-moi chaque geste simplement, un seul à la fois, avec ce que je dois voir à l'écran, et fais toi-même tout ce que tu peux.
+
+Je veux brancher le projet de ce dossier sur l'atelier d'agents. Je suis le responsable du projet : [ton prénom et ton nom], compte GitHub [ton compte], non développeur, français. Le projet appartient à [toi ou ton entreprise], compte ou organisation GitHub [nom].
+
+Voici comment faire :
+1. Installe ce qui manque pour utiliser git et l'outil gh de GitHub, puis connecte gh à mon compte.
+2. Récupère l'atelier : gh repo clone X-TELIA/atelier-partage ~/dev/atelier-agents
+3. Installe le plugin : claude plugin marketplace add X-TELIA/atelier-partage, puis claude plugin install atelier@atelier-agents
+4. Active sa mise à jour automatique : dans ~/.claude/settings.json, à extraKnownMarketplaces, entrée atelier-agents, mets autoUpdate à true, sans rien changer d'autre. Si tu ne peux pas, guide-moi : /plugin, onglet Marketplaces, atelier-agents, activer la mise à jour automatique.
+5. Lis ~/dev/atelier-agents/plugins/atelier/skills/chef-de-projet/SKILL.md et applique-le : tu es maintenant mon chef de projet. Conduis le branchement de ce projet jusqu'au bout.</pre><button class="bt" id="c" type="button">Copier le message</button></div></li>
+<li><h3>4. Suis Claude</h3><p>Il te demandera quelques gestes : autoriser une action, te connecter à GitHub, donner accès à ton projet, envoyer un message déjà rédigé à la personne qui t'a invité (elle ajoute la clé de ton projet) et fournir un jeton de ton abonnement. Le jeton est une sorte de mot de passe : ne le colle jamais dans la conversation, Claude te montre où le mettre.</p><div class="ok"><b>C'est fini quand</b> Claude te dit que ton projet est branché.</div></li>
+</ol></div></section>
+
+<section class="b"><div class="in"><h2>Ta première demande</h2><p>Commence petit : un changement que tu peux juger d'un coup d'œil, comme un titre plus clair ou un bouton de plus. Tu verras tout le parcours sans attendre longtemps.</p><p>Ensuite, ouvre Claude sur ton projet et décris ce que tu veux, comme à un collègue.</p>
+<h2 style="margin-top:36px">Si ça bloque</h2><p>Décris à Claude ce que tu vois, avec tes mots, ou glisse une capture d'écran dans la conversation. Si ça bloque encore, écris à la personne qui t'a invité.</p></div></section>
+<script>
+{const b=document.getElementById('c'),m=document.getElementById('m');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(m.textContent);b.textContent='Message copié'}catch{const r=document.createRange();r.selectNodeContents(m);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Message sélectionné : copie-le'}setTimeout(()=>b.textContent='Copier le message',4000)})}
+</script>
+</main>
+<footer class="b"><div class="in"><img src="assets/logo-white-fr.png" alt="X-TELIA">L'atelier de développement, conçu par Éric Bourbeau.</div></footer>
+</body></html>
