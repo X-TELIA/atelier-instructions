@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8"><title>L'atelier pour les gens techniques</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="in"><a href="index.html"><img src="assets/logo-color-fr.png" alt="X-TELIA, accueil de l'atelier"></a><nav aria-label="Pages"><a href="index.html">Accueil</a><a href="comprendre.html">Comprendre</a><a href="couts.html">Coûts</a><a href="installer.html">Installer</a><a href="amelioration.html">Comment il s'améliore</a><a href="technique.html" aria-current=page>Technique</a></nav><a class="langue" href="en/technique.html" hreflang="en" lang="en">English</a></div></header>
+<main>
+<section class="b haut"><div class="in duo2">
+<div><h1>L'atelier, vu de l'intérieur</h1>
+<p>Tu connais Git, les PR et les tests automatiques ? Voici comment l'atelier est construit, ce que tu peux régler et ce qu'il ne garantit pas.</p>
+<a class="bt" href="#brancher">Brancher un dépôt</a></div>
+<svg viewBox="0 0 480 380" role="img" aria-label="Le chef de projet pose une étiquette sur une issue ou une PR. L'événement démarre GitHub Actions, qui lance un agent. L'agent publie son commentaire et ses commits, puis le chef de projet reprend la main.">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8FA4C8"/></marker></defs>
+<g fill="none" stroke="#8FA4C8" stroke-width="3" marker-end="url(#f)"><path d="M172 44H304"/><path d="M308 76H176"/><path d="M400 100V276"/><path d="M308 320H176"/><path d="M130 280 316 104"/></g>
+<rect x="8" y="20" width="164" height="80" rx="12" fill="#fff"/><rect x="308" y="20" width="164" height="80" rx="12" fill="#D7E1EF"/><rect x="308" y="280" width="164" height="80" rx="12" fill="#4371C8"/><rect x="8" y="280" width="164" height="80" rx="12" fill="#4371C8"/>
+<g font-family="Inter,sans-serif" text-anchor="middle"><g font-weight="800" font-size="19"><text x="90" y="56" fill="#192E50">Chef de projet</text><text x="390" y="56" fill="#192E50">Issue ou PR</text><text x="390" y="316" fill="#fff">GitHub Actions</text><text x="90" y="316" fill="#fff">Agent</text></g>
+<g font-size="15"><text x="90" y="80" fill="#345696">ta session Claude</text><text x="390" y="80" fill="#345696">ton dépôt</text><text x="390" y="340" fill="#fff">atelier.yml</text><text x="90" y="340" fill="#fff">Claude Code</text></g>
+<g font-size="15" fill="#D7E1EF"><text x="240" y="32">étiquette</text><text x="240" y="98">à ton tour</text><text x="240" y="308">lance</text></g></g>
+<g font-family="Inter,sans-serif" font-size="15" fill="#D7E1EF"><text x="410" y="194">réveil</text><text x="106" y="190">résultat</text></g>
+</svg></div></section>
+
+<section class="b"><div class="in"><h2>Trois pièces, aucun serveur à héberger</h2><div class="duo">
+<div><h3>Un plugin Claude Code</h3><p>Il contient les agents, leurs consignes et leurs garde-fous. Ton poste et GitHub Actions utilisent le même.</p></div>
+<div><h3>Un workflow GitHub Actions</h3><p>Le fichier <code>atelier.yml</code>, copié dans ton dépôt. Une étiquette <code>etape:*</code> posée sur une issue ou une PR le démarre.</p></div>
+<div><h3>GitHub comme mémoire</h3><p>Les agents ne se parlent pas. La spécification, le plan et les rapports sont des commentaires, que l'agent suivant relit. Tout reste vérifiable après coup.</p></div>
+</div></div></section>
+
+<section class="b pale"><div class="in"><h2>Une étiquette, un agent, un livrable</h2>
+<div class="t"><table class="large">
+<tr><th>Étiquette</th><th>Agent</th><th>Ce qu'il livre</th><th>Modèle, effort</th></tr>
+<tr><td><code>etape:analyse</code></td><td>Analyste</td><td>Une spécification avec des critères d'acceptation numérotés</td><td>Opus, élevé</td></tr>
+<tr><td><code>etape:direction</code></td><td>Designer</td><td>Trois directions visuelles, au début d'un projet</td><td>Opus, élevé</td></tr>
+<tr><td><code>etape:design</code></td><td>Designer</td><td>La maquette, si un écran change</td><td>Opus, élevé</td></tr>
+<tr><td><code>etape:architecture</code></td><td>Architecte</td><td>Le plan : composants, données, API, tests, risques</td><td>Opus, élevé</td></tr>
+<tr><td><code>etape:dev</code></td><td>Développeur</td><td>Une branche <code>atelier/&lt;n&gt;-&lt;sujet&gt;</code>, le code, les tests et une PR</td><td>Opus, moyen</td></tr>
+<tr><td><code>etape:qa</code></td><td>Qualité</td><td>Un verdict, critère par critère, avec la preuve</td><td>Sonnet, moyen</td></tr>
+<tr><td><code>etape:correction</code></td><td>Développeur</td><td>Les corrections, sur la même PR</td><td>Opus, moyen</td></tr>
+</table></div>
+<p style="margin-top:18px">Le chef de projet pose les étiquettes pour toi. Il saute le design et l'architecture quand la demande n'en a pas besoin. Un seul agent travaille à la fois sur une issue, mais plusieurs issues peuvent avancer en parallèle.</p></div></section>
+
+<section class="b"><div class="in"><h2>Du critère au test</h2>
+<p>La spécification sert de contrat entre celui qui construit et celui qui vérifie.</p>
+<ol class="e n">
+<li><h3>Le critère est observable</h3><p>« CA2 : étant donné un reçu de plus de 10 Mo, quand je l'ajoute, alors un message donne la taille permise. »</p></li>
+<li><h3>Le test porte son numéro</h3><p>Le développeur écrit un test pour CA2, puis indique dans la PR quel test prouve quel critère.</p></li>
+<li><h3>La qualité met le test à l'épreuve</h3><p>Pour les critères clés et les corrections, elle remet l'ancien code et relance le test. S'il passe encore, il ne prouve rien.</p></li>
+<li><h3>Un test existant ne s'assouplit pas en douce</h3><p>Chaque test modifié ou retiré doit être justifié par un critère ou par une de tes décisions.</p></li>
+<li><h3>La suite complète doit réussir avant la fusion</h3><p>Elle roule dans ton intégration continue si tu en as une, sinon sur ton poste. La spécification est ensuite conservée dans <code>docs/specs/</code>, avec le code.</p></li>
+</ol></div></section>
+
+<section class="b pale"><div class="in"><h2>Les garde-fous et leurs limites</h2><div class="duo quatre">
+<div class="carte"><h3>Ce qui est bloqué pour les agents</h3><ul><li>pousser sur la branche par défaut, ou en force</li><li>fusionner ou approuver une PR</li><li>lancer eux-mêmes une étape</li><li>modifier <code>.github/</code>, les secrets ou les variables</li></ul></div>
+<div class="carte"><h3>Ce que ça ne garantit pas</h3><ul><li>Ces blocages filtrent les commandes des agents. Ce n'est pas un environnement étanche.</li><li>Pour une barrière indépendante, ajoute une protection de branche dans GitHub. Sur un dépôt privé, elle demande un forfait GitHub payant.</li><li>La qualité est aussi un agent : elle peut manquer un défaut.</li></ul></div>
+</div></div></section>
+
+<section class="b"><div class="in"><h2>Ce que tu peux régler</h2><div class="t"><table class="large">
+<tr><th>Réglage</th><th>Où</th><th>Effet</th></tr>
+<tr><td>Commandes, conventions, zones sensibles</td><td><code>CLAUDE.md</code> du projet</td><td>Chaque agent le lit avant de travailler. C'est le réglage le plus utile.</td></tr>
+<tr><td>Ton profil</td><td><code>CLAUDE.md</code>, ligne « Responsable »</td><td>Le chef de projet adapte son langage et ce qu'il te demande de trancher.</td></tr>
+<tr><td>Relire avant la fusion</td><td><code>CLAUDE.md</code>, « Leçons du projet »</td><td>Par défaut, le chef de projet fusionne quand tout est vert. Écris-y d'attendre ton accord si tu préfères.</td></tr>
+<tr><td><code>complexite:elevee</code></td><td>Étiquette sur l'issue</td><td>Le développeur travaille avec un effort élevé.</td></tr>
+<tr><td><code>ATELIER_VERSION</code></td><td>Variable GitHub Actions</td><td>Fixe les agents de GitHub à un commit précis, au lieu de suivre la dernière version.</td></tr>
+<tr><td><code>ATELIER_DUREE_MAX</code></td><td>Variable GitHub Actions</td><td>Durée maximale d'un passage, 60 minutes par défaut.</td></tr>
+<tr><td>Clé API</td><td>Au branchement</td><td>Paie à l'usage avec la Console Claude, au lieu de ton abonnement.</td></tr>
+</table></div></div></section>
+
+<section class="b pale"><div class="in"><h2>Avec une équipe de programmation</h2>
+<p>L'atelier passe par les mêmes branches et les mêmes PR que ton équipe. Les deux peuvent travailler dans le même dépôt.</p>
+<ul><li><b>Ton équipe peut relire.</b> Un commentaire laissé sur une ligne de la PR est repris par le développeur à l'étape de correction.</li>
+<li><b>Tes règles s'appliquent.</b> Style, structure, commandes de test : ce qui est écrit dans <code>CLAUDE.md</code> vaut pour les agents.</li>
+<li><b>Tes tests automatiques roulent</b> sur les PR des agents comme sur les autres.</li></ul>
+<h3 style="margin-top:26px">Quand il convient moins</h3>
+<ul><li><b>Le travail exige macOS, Windows ou ton réseau interne.</b> Les agents tournent sous Linux, chez GitHub.</li>
+<li><b>La demande est très grosse.</b> Un passage est limité à 60 minutes : il faut la découper, et l'architecte le propose.</li>
+<li><b>Le résultat ne se vérifie pas.</b> Sans critère observable, la qualité n'a rien à contrôler.</li></ul>
+<p>Pour l'essayer, choisis un petit besoin réel dans un dépôt qui a déjà des tests, puis juge la PR comme celle d'un collègue.</p></div></section>
+
+<section class="b" id="brancher"><div class="in"><h2>Brancher un dépôt</h2>
+<p>Le plus simple reste le <a href="installer.html">message de démarrage</a>. Change seulement ton profil : enlève « Je ne suis pas développeur » et remplace « non développeur » par l'un des deux suivants.</p>
+<div class="t"><table>
+<tr><th>« non développeur, technique »</th><td>Tu connais GitHub et l'architecture, mais tu ne codes pas, ou plus. On te parle de PR et de branches sans te demander de lire du code.</td></tr>
+<tr><th>« développeur »</th><td>Tu reçois les liens des PR, et on te présente les choix techniques qui engagent le projet.</td></tr>
+</table></div>
+<h3 style="margin-top:30px">À la main, si tu préfères</h3>
+<p>Il te faut une invitation acceptée, <code>git</code>, <code>gh</code> et <code>claude</code>. Sur Windows, lance ces commandes dans Git Bash.</p>
+<div class="msg"><pre>gh auth login --web --git-protocol https --scopes workflow
+gh auth setup-git
+gh repo clone X-TELIA/atelier-partage ~/dev/atelier-agents
+claude plugin marketplace add X-TELIA/atelier-partage
+claude plugin install atelier@atelier-agents
+
+# Dans ton projet, sur une branche
+~/dev/atelier-agents/scripts/installer-projet.sh .
+# Complète la section « Atelier d'agents » de CLAUDE.md, puis fusionne
+
+~/dev/atelier-agents/scripts/connecter-projet.sh proprietaire/depot</pre></div>
+<ul style="margin-top:18px"><li>Donne à l'<a href="https://github.com/apps/claude">application GitHub Claude</a> l'accès à ton dépôt.</li><li>Le dernier script affiche un message à envoyer à la personne qui t'a invité : elle ajoute la clé de lecture de ton projet.</li><li>Active la mise à jour automatique du plugin : <code>/plugin</code>, onglet Marketplaces.</li></ul></div></section>
+</main>
+<footer class="b"><div class="in"><img src="assets/logo-white-fr.png" alt="X-TELIA">L'atelier de développement, conçu par Éric Bourbeau.</div></footer>
+</body></html>

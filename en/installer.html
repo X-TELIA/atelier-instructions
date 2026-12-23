@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><title>Set up the workshop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="in"><a href="index.html"><img src="../assets/logo-color-en.png" alt="X-TELIA, workshop home"></a><nav aria-label="Pages"><a href="index.html">Home</a><a href="comprendre.html">How it works</a><a href="couts.html">Costs</a><a href="installer.html" aria-current=page>Set up</a><a href="amelioration.html">How it gets better</a><a href="technique.html">Technical</a></nav><a class="langue" href="../installer.html" hreflang="fr" lang="fr">Français</a></div></header>
+<main>
+<section class="b haut"><div class="in"><h1>You copy a message, Claude does the rest</h1><p>No commands to learn. Claude installs what is missing and tells you where to click, one step at a time.</p></div></section>
+<section class="b"><div class="in"><h2>Before you start</h2><div class="duo">
+<div><h3>The Claude app</h3><p>Installed on your Mac or PC, with a paid subscription. <a href="https://claude.com/download">Download Claude</a>. Which one to choose: see <a href="couts.html">costs</a>.</p></div>
+<div><h3>A GitHub account</h3><p>Free. Create it at <a href="https://github.com/signup">github.com</a> with your email, and write down your account name. <a href="comprendre.html#github">What is GitHub?</a></p></div>
+<div><h3>Your project folder</h3><p>A tool you have already started, or an empty folder you create on your computer if you are starting from an idea.</p></div>
+</div></div></section>
+<section class="b pale"><div class="in"><h2>The four steps</h2>
+<ol class="e">
+<li><h3>1. Accept your invitation</h3><p>The workshop is by invitation. Send your GitHub account name to the person who gave you this link. You will get an email from GitHub: open it and accept the invitation. Then open <a href="https://github.com/X-TELIA/atelier-partage">github.com/X-TELIA/atelier-partage</a>.</p><div class="ok"><b>It worked if</b> you see a list of files. If the page says “404”, make sure you are signed in to the account that was invited.</div></li>
+<li><h3>2. Open Claude on your project</h3><p>In the Claude app, click the <b>Code</b> tab, then choose your project folder, below the text box.</p><div class="ok"><b>It worked if</b> the folder name appears below the text box.</div></li>
+<li><h3>3. Send the starting message</h3><p>Copy it, replace what is in brackets, then send it. Already familiar with GitHub or programming? <a href="technique.html#brancher">Change your profile in the message</a>.</p>
+<div class="msg"><pre id="m">Hello. I am not a developer. Always answer me in English. Explain each step simply, one at a time, with what I should see on the screen, and do everything you can yourself.
+
+I want to connect the project in this folder to the agent workshop ("atelier d'agents"). Its instructions are in French: follow them, but talk to me in English and tell me in English what any French text on the screen means. I am the person responsible for the project ("Responsable"): [your first and last name], GitHub account [your account], non-developer, working language English. The project belongs to [you or your company], GitHub account or organization [name].
+
+Here is how:
+1. Install what is missing: git, GitHub's gh tool and the claude command (the app does not include it). Connect gh to my account with the workflow scope, then run gh auth setup-git: without it, workshop updates fail with no warning.
+2. Get the workshop: gh repo clone X-TELIA/atelier-partage ~/dev/atelier-agents
+3. Install the plugin: claude plugin marketplace add X-TELIA/atelier-partage, then claude plugin install atelier@atelier-agents
+4. Turn on its automatic updates: in ~/.claude/settings.json, under extraKnownMarketplaces, entry atelier-agents, set autoUpdate to true, without changing anything else. If you can't, guide me: /plugin, Marketplaces tab, atelier-agents, enable auto-update. Then tell me to quit and reopen the app.
+5. Read ~/dev/atelier-agents/plugins/atelier/skills/chef-de-projet/SKILL.md and apply it: you are now my project manager. See the connection of this project through to the end.</pre><button class="bt" id="c" type="button">Copy the message</button></div></li>
+<li><h3>4. Follow Claude</h3><p>Everything happens in the Claude app. Only one step uses its Terminal panel, where the text is in French: press Enter when Claude tells you to. Claude will ask you to do a few things: allow an action, sign in to GitHub, give access to your project, send a ready-made message to the person who invited you (they add your project's key) and allow the agents to use your Claude subscription, in your browser. That permission creates a token, a kind of password: it is stored automatically. If you are asked to copy it, never paste it into the conversation. Claude shows you where to put it.</p><div class="ok"><b>You are done when</b> Claude tells you your project is connected.</div></li>
+</ol></div></section>
+
+<section class="b"><div class="in"><h2>Your first request</h2><p>Start small: a change you can judge at a glance, like a clearer title or one more button. You will see the whole process without a long wait.</p><p>After that, open Claude on your project and describe what you want, as you would to a colleague.</p>
+<h2 style="margin-top:36px">If you get stuck</h2><p>Tell Claude what you see, in your own words, or drop a screenshot into the conversation. If you are still stuck, write to the person who invited you.</p></div></section>
+<script>
+{const b=document.getElementById('c'),m=document.getElementById('m');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(m.textContent);b.textContent='Message copied'}catch{const r=document.createRange();r.selectNodeContents(m);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Message selected: copy it'}setTimeout(()=>b.textContent='Copy the message',4000)})}
+</script>
+</main>
+<footer class="b"><div class="in"><img src="../assets/logo-white-en.png" alt="X-TELIA">The Development Workshop, designed by Éric Bourbeau.</div></footer>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><title>How the workshop works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="in"><a href="index.html"><img src="../assets/logo-color-en.png" alt="X-TELIA, workshop home"></a><nav aria-label="Pages"><a href="index.html">Home</a><a href="comprendre.html" aria-current=page>How it works</a><a href="couts.html">Costs</a><a href="installer.html">Set up</a><a href="amelioration.html">How it gets better</a><a href="technique.html">Technical</a></nav><a class="langue" href="../comprendre.html" hreflang="fr" lang="fr">Français</a></div></header>
+<main>
+<section class="b haut"><div class="in"><h1>Like having a house built</h1>
+<p>You don't lay the bricks. You say how you want to live, and specialists hand the work to each other in the right order. The workshop does the same thing with software.</p></div></section>
+
+<section class="b"><div class="in"><h2>What is an agent?</h2>
+<p>Claude is an artificial intelligence you talk to in plain language. An <b>agent</b> is Claude with a specific job: it gets a role, rules, a way of working and a result to deliver.</p>
+<p>Why several agents instead of one? Because whoever builds something has trouble seeing their own mistakes. In the workshop, one agent builds and another one checks, as on a real construction site.</p></div></section>
+
+<section class="b pale" id="equipe"><div class="in"><h2>The team, one role at a time</h2>
+<div class="role"><div><h3>The project manager</h3><p class="q">“What would you like to improve?”</p></div><div><p>This is the only one you talk to. It listens to your request, passes it to the right specialist, checks what comes back and asks you only the questions that need your decision. It works in the Claude app, on your computer.</p><p><b>What you get:</b> clear questions, pictures of the result, and a note when it's ready.</p></div></div>
+<div class="role"><div><h3>The analyst</h3><p class="q">“What do you really need?”</p></div><div><p>It turns your sentence into a precise description: who uses it, what should happen, and what to do in special cases. What if the photo is unreadable? What if someone picks the wrong receipt? It writes no code.</p><p><b>Its result:</b> a list of points to meet, which the team can check one by one.</p></div></div>
+<div class="role"><div><h3>The designer</h3><p class="q">“What will it look like?”</p></div><div><p>It draws the screens: where the button goes, what it says, what you see on a phone. It steps in when your request adds or changes a screen. At the start of a project, it can offer you three styles to choose from.</p><p><b>Its result:</b> pictures of the screens, before anything is built.</p></div></div>
+<div class="role"><div><h3>The architect</h3><p class="q">“How do we build it to last?”</p></div><div><p>It draws up the technical plan: where to store the photos, how to protect them, what to build first. It steps in on larger or delicate requests, not on a small change.</p><p><b>Its result:</b> a plan the developer follows.</p></div></div>
+<div class="role"><div><h3>The developer</h3><p class="q">“I build it.”</p></div><div><p>It writes the program, following the description, the pictures and the plan. It also prepares tests: small automatic checks that confirm each point works.</p><p><b>Its result:</b> a proposed change. Your tool has not been modified yet.</p></div></div>
+<div class="role"><div><h3>Quality assurance</h3><p class="q">“Does it really work?”</p></div><div><p>It tries to catch the work out. It checks every point of the description, looks at the screens, and tries what real people do, like clicking “Send” twice or closing the page too early. If something is wrong, the work goes back to the developer.</p><p><b>Its result:</b> a verdict, with the list of what must be fixed.</p></div></div>
+</div></section>
+
+<section class="b" id="github"><div class="in"><h2>What is GitHub?</h2>
+<p>GitHub is a website where the files of a piece of software are kept. Picture a shared online binder that keeps <b>every version</b> of every page: you can see who changed what and when, and you can go back.</p>
+<p>The workshop uses it for three things: storing your tool, passing work between the agents, and lending them a computer to work on.</p>
+<div class="t"><table>
+<tr><th>The word you'll see</th><th>What it means</th></tr>
+<tr><th>Repository</th><td>The binder for your tool. It is private: only the people you invite can see it.</td></tr>
+<tr><th>Issue</th><td>A request card. Each thing you want has its own, with the whole discussion.</td></tr>
+<tr><th>Label</th><td>A small coloured note stuck on the card. It shows which agent's turn it is.</td></tr>
+<tr><th>Branch</th><td>A working copy of your tool. A change is prepared there without touching the official version.</td></tr>
+<tr><th>Pull request, or PR</th><td>A proposed change. The work is ready, but not in your tool yet.</td></tr>
+<tr><th>Merge</th><td>Accept the proposal: what is in the branch joins the official version.</td></tr>
+<tr><th>GitHub Actions</th><td>The computers GitHub lends to the agents, by the minute.</td></tr>
+</table></div>
+<p style="margin-top:18px">You don't have to remember these words. The project manager handles GitHub and talks to you in everyday language.</p></div></section>
+
+<section class="b pale" id="parcours"><div class="in"><h2>The path of a request</h2>
+<p>Back to the photo of the receipt.</p>
+<ol class="e n">
+<li><h3>You ask</h3><p>You write to the project manager. It creates the request card in GitHub.</p></li>
+<li><h3>The analyst clarifies</h3><p>It writes the description and its questions. The project manager asks you the ones about your business.</p></li>
+<li><h3>The designer draws, the architect plans</h3><p>Only if the request needs it. To fix a typo, these steps are skipped.</p></li>
+<li><h3>The developer builds</h3><p>It works on a copy. Your tool keeps working as before.</p></li>
+<li><h3>Quality checks</h3><p>If there is a defect, the developer fixes it and it is checked again.</p></li>
+<li><h3>The project manager shows you, then adds it</h3><p>You see the result in pictures. The change joins the official version once the checks have passed.</p></li>
+</ol>
+<p>Each agent usually works for a few minutes to half an hour. You can do something else in the meantime.</p></div></section>
+
+<section class="b"><div class="in"><h2>Common questions</h2>
+<details><summary>Does my computer have to stay on?</summary><p>The agent at work keeps going even if your computer is off, because it runs at GitHub. But the project manager, on your computer, is the one that starts the next step. If you close everything, work resumes when you open Claude again.</p></details>
+<details><summary>Can an agent break my tool?</summary><p>The agents work on a copy and are not allowed to change the official version: automatic blocks prevent it. Only your project manager adds a change, after the checks. And GitHub keeps the earlier versions.</p><p>No check is perfect. A defect can slip through: tell the project manager, and it will have it fixed.</p></details>
+<details><summary>Who can see my project?</summary><p>The people you invite to your repository. The content is also processed by GitHub and Claude, the services that do the work. The person who maintains the workshop knows the name of your repository, because they give it access to the workshop, but they do not see what is in it.</p></details>
+<details><summary>What if I don't know how to answer a question?</summary><p>Say so. The project manager gives you a recommendation and explains what each choice changes for you.</p></details>
+</div></section>
+<section class="b pale"><div class="in"><a class="bt f" href="couts.html">Next: what it costs</a></div></section>
+</main>
+<footer class="b"><div class="in"><img src="../assets/logo-white-en.png" alt="X-TELIA">The Development Workshop, designed by Éric Bourbeau.</div></footer>
+</body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><title>The workshop for technical people</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="in"><a href="index.html"><img src="../assets/logo-color-en.png" alt="X-TELIA, workshop home"></a><nav aria-label="Pages"><a href="index.html">Home</a><a href="comprendre.html">How it works</a><a href="couts.html">Costs</a><a href="installer.html">Set up</a><a href="amelioration.html">How it gets better</a><a href="technique.html" aria-current=page>Technical</a></nav><a class="langue" href="../technique.html" hreflang="fr" lang="fr">Français</a></div></header>
+<main>
+<section class="b haut"><div class="in duo2">
+<div><h1>Inside the workshop</h1>
+<p>Familiar with Git, PRs and automated tests? Here is how the workshop is built, what you can configure and what it does not guarantee.</p>
+<a class="bt" href="#brancher">Connect a repository</a></div>
+<svg viewBox="0 0 480 380" role="img" aria-label="The project manager puts a label on an issue or a PR. The event starts GitHub Actions, which launches an agent. The agent posts its comment and commits, then the project manager takes over again.">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8FA4C8"/></marker></defs>
+<g fill="none" stroke="#8FA4C8" stroke-width="3" marker-end="url(#f)"><path d="M172 44H304"/><path d="M308 76H176"/><path d="M400 100V276"/><path d="M308 320H176"/><path d="M130 280 316 104"/></g>
+<rect x="8" y="20" width="164" height="80" rx="12" fill="#fff"/><rect x="308" y="20" width="164" height="80" rx="12" fill="#D7E1EF"/><rect x="308" y="280" width="164" height="80" rx="12" fill="#4371C8"/><rect x="8" y="280" width="164" height="80" rx="12" fill="#4371C8"/>
+<g font-family="Inter,sans-serif" text-anchor="middle"><g font-weight="800" font-size="19"><text x="90" y="56" font-size="17" fill="#192E50">Project manager</text><text x="390" y="56" fill="#192E50">Issue or PR</text><text x="390" y="316" fill="#fff">GitHub Actions</text><text x="90" y="316" fill="#fff">Agent</text></g>
+<g font-size="15"><text x="90" y="80" fill="#345696">your Claude session</text><text x="390" y="80" fill="#345696">your repository</text><text x="390" y="340" fill="#fff">atelier.yml</text><text x="90" y="340" fill="#fff">Claude Code</text></g>
+<g font-size="15" fill="#D7E1EF"><text x="240" y="32">label</text><text x="240" y="98">your turn</text><text x="240" y="308">launches</text></g></g>
+<g font-family="Inter,sans-serif" font-size="15" fill="#D7E1EF"><text x="410" y="194">wakes</text><text x="118" y="190">result</text></g>
+</svg></div></section>
+
+<section class="b"><div class="in"><h2>Three parts, no server to host</h2><div class="duo">
+<div><h3>A Claude Code plugin</h3><p>It holds the agents, their instructions and their guardrails. Your computer and GitHub Actions use the same one.</p></div>
+<div><h3>A GitHub Actions workflow</h3><p>The <code>atelier.yml</code> file, copied into your repository. An <code>etape:*</code> label on an issue or a PR starts it.</p></div>
+<div><h3>GitHub as memory</h3><p>The agents don't talk to each other. The specification, the plan and the reports are comments that the next agent reads. Everything can be checked afterward.</p></div>
+</div>
+<p style="margin-top:22px">The labels, scripts and agent instructions are in French. The agents write their specifications, plans and reports in your working language.</p></div></section>
+
+<section class="b pale"><div class="in"><h2>One label, one agent, one deliverable</h2>
+<div class="t"><table class="large">
+<tr><th>Label</th><th>Agent</th><th>What it delivers</th><th>Model, effort</th></tr>
+<tr><td><code>etape:analyse</code></td><td>Analyst</td><td>A specification with numbered acceptance criteria</td><td>Opus, high</td></tr>
+<tr><td><code>etape:direction</code></td><td>Designer</td><td>Three visual directions, at the start of a project</td><td>Opus, high</td></tr>
+<tr><td><code>etape:design</code></td><td>Designer</td><td>The mockup, if a screen changes</td><td>Opus, high</td></tr>
+<tr><td><code>etape:architecture</code></td><td>Architect</td><td>The plan: components, data, API, tests, risks</td><td>Opus, high</td></tr>
+<tr><td><code>etape:dev</code></td><td>Developer</td><td>An <code>atelier/&lt;n&gt;-&lt;topic&gt;</code> branch, the code, the tests and a PR</td><td>Opus, medium</td></tr>
+<tr><td><code>etape:qa</code></td><td>Quality</td><td>A verdict, criterion by criterion, with evidence</td><td>Sonnet, medium</td></tr>
+<tr><td><code>etape:correction</code></td><td>Developer</td><td>The fixes, on the same PR</td><td>Opus, medium</td></tr>
+</table></div>
+<p style="margin-top:18px">The project manager sets the labels for you. It skips design and architecture when the request doesn't need them. Only one agent works on an issue at a time, but several issues can move forward in parallel.</p></div></section>
+
+<section class="b"><div class="in"><h2>From criterion to test</h2>
+<p>The specification is the contract between the one who builds and the one who checks.</p>
+<ol class="e n">
+<li><h3>The criterion is observable</h3><p>“CA2: given a receipt larger than 10 MB, when I add it, then a message states the size allowed.” CA stands for <i>critère d'acceptation</i>, acceptance criterion.</p></li>
+<li><h3>The test carries its number</h3><p>The developer writes a test for CA2, then states in the PR which test proves which criterion.</p></li>
+<li><h3>Quality puts the test to the test</h3><p>For key criteria and fixes, it restores the old code and runs the test again. If it still passes, it proves nothing.</p></li>
+<li><h3>An existing test can't be quietly loosened</h3><p>Every test changed or removed must be justified by a criterion or by one of your decisions.</p></li>
+<li><h3>The full suite must pass before merging</h3><p>It runs in your continuous integration if you have it, otherwise on your computer. The specification is then kept in <code>docs/specs/</code>, with the code.</p></li>
+</ol></div></section>
+
+<section class="b pale"><div class="in"><h2>The guardrails and their limits</h2><div class="duo quatre">
+<div class="carte"><h3>What the agents are blocked from doing</h3><ul><li>pushing to the default branch, or force-pushing</li><li>merging or approving a PR</li><li>starting a step themselves</li><li>changing <code>.github/</code>, secrets or variables</li></ul></div>
+<div class="carte"><h3>What this does not guarantee</h3><ul><li>These blocks filter the agents' commands. They are not a sealed environment.</li><li>For an independent barrier, add branch protection in GitHub. On a private repository, it requires a paid GitHub plan.</li><li>Quality is an agent too: it can miss a defect.</li></ul></div>
+</div></div></section>
+
+<section class="b"><div class="in"><h2>What you can configure</h2><div class="t"><table class="large">
+<tr><th>Setting</th><th>Where</th><th>Effect</th></tr>
+<tr><td>Commands, conventions, sensitive areas</td><td>The project's <code>CLAUDE.md</code></td><td>Every agent reads it before working. This is the most useful setting.</td></tr>
+<tr><td>Your profile</td><td><code>CLAUDE.md</code>, “Responsable” line</td><td>The project manager adapts its language and what it asks you to decide.</td></tr>
+<tr><td>Review before merging</td><td><code>CLAUDE.md</code>, “Leçons du projet” line</td><td>By default, the project manager merges when everything is green. Write there that it must wait for your approval if you prefer.</td></tr>
+<tr><td><code>complexite:elevee</code></td><td>Label on the issue</td><td>The developer works with high effort.</td></tr>
+<tr><td><code>ATELIER_VERSION</code></td><td>GitHub Actions variable</td><td>Pins the agents in GitHub to a specific commit, instead of following the latest version.</td></tr>
+<tr><td><code>ATELIER_DUREE_MAX</code></td><td>GitHub Actions variable</td><td>Maximum length of a run, 60 minutes by default.</td></tr>
+<tr><td>API key</td><td>When connecting</td><td>Pay per use through the Claude Console, instead of your subscription.</td></tr>
+</table></div></div></section>
+
+<section class="b pale"><div class="in"><h2>With a programming team</h2>
+<p>The workshop uses the same branches and the same PRs as your team. Both can work in the same repository.</p>
+<ul><li><b>Your team can review.</b> The developer picks up a comment left on a line of the PR during the correction step.</li>
+<li><b>Your rules apply.</b> Style, structure, test commands: what is written in <code>CLAUDE.md</code> applies to the agents.</li>
+<li><b>Your automated tests run</b> on the agents' PRs as on any other.</li></ul>
+<h3 style="margin-top:26px">When it is a weaker fit</h3>
+<ul><li><b>The work requires macOS, Windows or your internal network.</b> The agents run on Linux, at GitHub.</li>
+<li><b>The request is very large.</b> A run is limited to 60 minutes: the request has to be split, and the architect suggests how.</li>
+<li><b>The result can't be checked.</b> Without an observable criterion, quality has nothing to verify.</li></ul>
+<p>To try it, pick a small real need in a repository that already has tests, then judge the PR as you would a colleague's.</p></div></section>
+
+<section class="b" id="brancher"><div class="in"><h2>Connect a repository</h2>
+<p>The <a href="installer.html">starting message</a> is still the easiest way. Just change your profile: remove “I am not a developer” and replace “non-developer” with one of these two.</p>
+<div class="t"><table>
+<tr><th>“technical non-developer”</th><td>You know GitHub and architecture, but you don't code, or no longer do. You hear about PRs and branches without being asked to read code.</td></tr>
+<tr><th>“developer”</th><td>You get the links to the PRs, and you are shown the technical choices that commit the project.</td></tr>
+</table></div>
+<h3 style="margin-top:30px">By hand, if you prefer</h3>
+<p>You need an accepted invitation, <code>git</code>, <code>gh</code> and <code>claude</code>. On Windows, run these commands in Git Bash.</p>
+<div class="msg"><pre>gh auth login --web --git-protocol https --scopes workflow
+gh auth setup-git
+gh repo clone X-TELIA/atelier-partage ~/dev/atelier-agents
+claude plugin marketplace add X-TELIA/atelier-partage
+claude plugin install atelier@atelier-agents
+
+# In your project, on a branch
+~/dev/atelier-agents/scripts/installer-projet.sh .
+# Fill in the "Atelier d'agents" section of CLAUDE.md, then merge
+
+~/dev/atelier-agents/scripts/connecter-projet.sh owner/repository</pre></div>
+<ul style="margin-top:18px"><li>Give the <a href="https://github.com/apps/claude">Claude GitHub app</a> access to your repository.</li><li>The last script shows a message to send to the person who invited you: they add your project's read key.</li><li>Turn on automatic updates for the plugin: <code>/plugin</code>, Marketplaces tab.</li></ul></div></section>
+</main>
+<footer class="b"><div class="in"><img src="../assets/logo-white-en.png" alt="X-TELIA">The Development Workshop, designed by Éric Bourbeau.</div></footer>
+</body></html>
